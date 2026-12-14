@@ -1,2 +1,4 @@
 # CSA-House
 Computer Science A's FRQ Test Question Practice 1 &amp; 2
+House.java represents a single listing. Each house stores its address, whether it is for sale, its number of bedrooms, and its square footage. Agents need to be able to read and update those details, print a listing description, and check whether two listings match. Your class will also generate back-to-back showing times for a house that is for sale, stopping when another full showing won’t fit before closing.
+HouseRunner.java demonstrates how an agent would use the program. You’ll create three house objects, including one with default values, and compare two listings. You’ll also prompt the agent for a corrected square footage, keep asking until they enter a positive value, and then print how much the square footage changed and show the updated listing.
