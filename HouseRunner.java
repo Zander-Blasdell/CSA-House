@@ -1,6 +1,6 @@
-/*  Name:
+/*  Name: Zander Blasdell
     Assignment: House Project Midterm
-    Date:
+    Date: 12/14/2026
  */
 
 public class HouseRunner
@@ -9,9 +9,9 @@ public class HouseRunner
     {
         
         //create 3 house objects (one with default values)
-
+        
         //compare two houses to each other and print the result
-
+        
         //print one of the houses' instance variables
 
         //change an instance variable for one of the houses
