@@ -1,68 +1,83 @@
-public class House
-{
-    //create 4 instance variables (one String, one boolean, two integers)
+public class House {
+    // 4 instance variables
     private String address;
     private boolean forSale;
     private int bedrooms;
     private int squareFootage;
-    //create a default constructor
-private House() {
-        address = "308 Negra Arroyo Lane, Albuquerque, New Mexico 87104";
-        forSale = "true";
-        bedrooms = "4";
-        squareFootage = 1910;
-    }
-    //create a constructor
-    public House(String address, boolean forSale, int bedrooms, int squareFootage) {
 
+    // Default constructor (public so HouseRunner can call it)
+    public House() {
+        this.address = "308 Negra Arroyo Lane, Albuquerque, New Mexico 87104";
+        this.forSale = true;
+        this.bedrooms = 4;
+        this.squareFootage = 1910;
     }
-    //create 4 accessors/"Getters"
+
+    // Parameterized constructor
+    public House(String address, boolean forSale, int bedrooms, int squareFootage) {
+        this.address = address;
+        this.forSale = forSale;
+        this.bedrooms = bedrooms;
+        this.squareFootage = squareFootage;
+    }
+
+    // Accessors ("Getters")
     public String getAddress() {
         return address;
     }
+
+    public boolean isForSale() {
+        return forSale;
+    }
+
     public boolean getForSale() {
         return forSale;
     }
-    public int getbedrooms() {
+
+    public int getBedrooms() {
         return bedrooms;
     }
+
     public int getSqft() {
         return squareFootage;
     }
-    //create 4 mutators/"Setters"
-    public void setAddress() {
-        address = "Pickle";
+
+    // Mutators ("Setters")
+    public void setAddress(String address) {
+        this.address = address;
     }
-    public void setForSale() {
-        forSale = false;
+
+    public void setForSale(boolean forSale) {
+        this.forSale = forSale;
     }
-    public void setBedrooms() {
-        bedrooms = 6;
+
+    public void setBedrooms(int bedrooms) {
+        this.bedrooms = bedrooms;
     }
-    public void setSqft() {
-        squareFootage = 7;
+
+    public void setSqft(int squareFootage) {
+        this.squareFootage = squareFootage;
     }
-    //create a toString method
-    public String toString(String address) {
-        String sale;
-        if (forSale == true) {
-            sale = "for sale";
+
+    @Override
+    public String toString() {
+        String saleStatus = forSale ? "for sale" : "not for sale";
+        return address + " is " + saleStatus + " and " + squareFootage
+                + " square feet with " + bedrooms + " bedrooms";
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        else {
-            sale = "not for sale";
+        if (!(obj instanceof House)) {
+            return false;
         }
-        System.out.println(address + "is" + sale + "and" + squareFootage + "square feet" + "with" + bedrooms + "bedrooms");
+        House other = (House) obj;
+        return this.bedrooms == other.bedrooms
+                && this.squareFootage == other.squareFootage
+                && this.forSale == other.forSale
+                && this.address.equalsIgnoreCase(other.address);
     }
-    //create a .equals method
-    public void equalsMethod() {
-        if (address.equals("pickle") {
-            System.out.println("lmao");
-        }
-    }
-    //public int printShowingSchedule(int startHour, int endHour, int showingMinutes)
-    /*create a method that prints the showing schedule
-    * by asking the user for a showing start time, showing
-    * end time, and how long each showing will last. Return the
-    * number of possible showings during that time frame.
-    */
 }

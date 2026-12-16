@@ -9,15 +9,21 @@ public class HouseRunner
     {
         
         //create 3 house objects (one with default values)
-        
+        House defaultHouse = new House();
+        House modernHouse = new House("742 Evergreen Terrace, Springfield", true, 3, 2150);
+        House cottage = new House("12 Maple Creek Rd, Knoxville, TN 37919", false, 2, 1340);
         //compare two houses to each other and print the result
-        
+        boolean areSameHouse = defaultHouse.equals(modernHouse);
+        System.out.println("Are defaultHouse and modernHouse equal? " + areSameHouse);
         //print one of the houses' instance variables
-
+        System.out.println("Modern house bedrooms: " + modernHouse.getBedrooms());
+        System.out.println("Modern house address: " + modernHouse.getAddress());
         //change an instance variable for one of the houses
-
+        cottage.setForSale(true);
+        cottage.setBedrooms(3);
+        System.out.println("Updated cottage bedrooms: " + cottage.getBedrooms());
         //print one of the houses' descriptions
-
+    System.out.println(cottage.toString());
 
     }
 }
